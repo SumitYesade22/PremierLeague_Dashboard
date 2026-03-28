@@ -1,57 +1,91 @@
-<p align="center">
-  <img width="830" src="https://user-images.githubusercontent.com/41476809/227160125-c2fdc601-9e32-431c-9ecf-fb0046041c4f.png" />
-</p>
+# Premier League Dashboard
 
-A powerful Premier League dashboard presenting the current relative performance of each Premier League team. 
+A **local-first Premier League analytics and match-prediction UI** built with **SvelteKit 5**, TypeScript, and optional live data from [football-data.org](https://www.football-data.org/). The project also includes a **Python data pipeline** (`updater/`) for richer historical processing and exports.
 
-The dashboard includes interactive visualizations, curated metrics and score predictions for upcoming games. Throughout the dashboard, long-term performance and short-term form have been blended where appropriate, aiming to give a balanced and accurate view of each team's current state and expected performance in the near future.
+This repository is maintained independently and has diverged from the original inspiration in **layout, styling, and feature focus**—the default experience is the **Lite** dashboard (dark theme, prediction panels, form visuals, radar/histogram/heatmap, top scorers with optional player imagery).
 
-Built with Python, Pandas, SvelteKit, TypeScript, Plotly, MongoDB, with real-time data provided by <a href="https://www.football-data.org/">football-data.org</a>. 
+**Repository:** [github.com/SumitYesade22/PremierLeague_Dashboard](https://github.com/SumitYesade22/PremierLeague_Dashboard)
 
-Hosted at: https://pldashboard.com
+---
 
-## Lite Local Version (recommended first run)
+## What you get
 
-If you want a smaller version of this project for local development, use the new `lite` route.
-It includes:
-- Real-time score prediction simulation
-- Basic analytics dashboard
-- Team comparison dashboard
+- **`/` → `/lite`** — Single entry point for quick local use (no MongoDB required for the Lite route).
+- **Next-match focus** — Pick a club; see the next scheduled fixture involving that team.
+- **Model** — Poisson-style outcome probabilities, expected goals, and likely scorelines from recent attack/defence form.
+- **Visuals** — Outcome pie, attack/defence comparison, mini league table, recent form strip, GF/GA sparkline, radar profile, goal histograms, GF vs GA heatmaps.
+- **Extras** — Team crests and top-scorer rows with photos when APIs allow (TheSportsDB / Wikipedia fallbacks).
+- **Resilience** — Cached API responses and sensible fallback sample data when the token is missing, the network fails, or the API rate-limits you.
 
-Steps:
-1. Open terminal in `dashboard`
-2. Install dependencies (`npm install` or `pnpm install`)
-3. Start dev server (`npm run dev` or `pnpm dev`)
-4. Open `http://localhost:5173/lite`
+---
 
-This route is self-contained and does not require MongoDB or updater services.
+## Quick start (Lite)
 
-### Live real-world fixtures/stats in `/lite`
+1. Clone the repo and open a terminal in the `dashboard` folder.
 
-To use real upcoming fixtures and team stats (instead of fallback sample data), create:
+2. Install dependencies:
 
-- `dashboard/.env`
+   ```bash
+   npm install
+   ```
 
-With:
+3. (Recommended) Create `dashboard/.env` for **live** Premier League fixtures and stats:
+
+   ```bash
+   FOOTBALL_DATA_API_TOKEN=your_token_here
+   ```
+
+   Optional:
+
+   ```bash
+   THESPORTSDB_API_KEY=your_key_or_public_tier
+   ```
+
+   Request a token at [football-data.org](https://www.football-data.org/).  
+   **Do not commit `.env`** — it is listed in `dashboard/.gitignore`.
+
+4. Run the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open **http://localhost:5173** (redirects to `/lite`) or **http://localhost:5173/lite** directly.
+
+Without a token, the app still runs using **fallback sample data** and explains that in the UI.
+
+---
+
+## Repo layout
+
+| Path | Role |
+|------|------|
+| `dashboard/` | SvelteKit app (Vite, TypeScript). Main UI: `src/routes/lite/`. |
+| `updater/` | Python package for data extraction, predictions, and optimisation scripts. |
+
+---
+
+## Production build (dashboard)
+
+From `dashboard/`:
 
 ```bash
-FOOTBALL_DATA_API_TOKEN=your_token_here
+npm run build
+npm run preview
 ```
 
-Get a token from [football-data.org](https://www.football-data.org/).  
-Then restart `npm run dev` and open `/lite`.
+Note: a full `npm run build` may require other routes’ dependencies (e.g. MongoDB-backed pages) to be configured; the **Lite** route is intended for straightforward local/demo use.
 
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/41476809/193349259-57712d5f-085b-4376-9b67-2e817756772d.png"/>
-</p>
-<br>
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/41476809/207646620-e3b2ab27-879c-4926-b91c-75a7e435be17.png"/>
-</p>
+---
 
-## Contributions
+## Tech stack (high level)
 
-If you find value in my work consider supporting me.
+- **Frontend:** SvelteKit 5, TypeScript, Vite  
+- **Data:** football-data.org API v4 (Premier League competition), optional TheSportsDB / Wikipedia for imagery  
+- **Pipeline:** Python, Pandas (see `updater/`)
 
-Buy Me a Coffee: https://www.buymeacoffee.com/tomdraper<br>
-PayPal: https://www.paypal.com/paypalme/tomdraper
+---
+
+## License / attribution
+
+Project structure and ideas build on an earlier open Premier League dashboard concept; this fork’s **UI, Lite implementation, and documentation** are specific to this repository.
