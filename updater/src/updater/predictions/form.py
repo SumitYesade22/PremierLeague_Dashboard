@@ -1,7 +1,7 @@
 import numpy as np
-from updater.data.dataframes import TeamRatings
+from src.updater.data.dataframes import TeamRatings
 
-from updater.predictions.scoreline import Scoreline
+from src.updater.predictions.scoreline import Scoreline
 
 
 def calc_form(

@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING, Union
 
 import numpy as np
 import pandas as pd
-from updater.data.dataframes import Form, HomeAdvantages, TeamRatings
-from updater.database import Database
+from src.updater.data.dataframes import Form, HomeAdvantages, TeamRatings
+from src.updater.database import Database
 
 # Temp avoid circular import
 if TYPE_CHECKING:
-    from updater.data.dataframes import Upcoming
+    from src.updater.data.dataframes import Upcoming
 
 
 class Predictor:

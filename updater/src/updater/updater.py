@@ -7,10 +7,10 @@ from os.path import dirname, join
 from typing import Optional
 
 import aiohttp
-from updater.data import Data
-from updater.database import Database
+from src.updater.data import Data
+from src.updater.database import Database
 from dotenv import load_dotenv
-from updater.fmt import clean_full_team_name
+from src.updater.fmt import clean_full_team_name
 from timebudget import timebudget
 
 

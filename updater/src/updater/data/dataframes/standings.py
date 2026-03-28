@@ -2,10 +2,10 @@ import pandas as pd
 from pandas import DataFrame
 from typing import Dict, List, Any
 
-from updater.fmt import clean_full_team_name
+from src.updater.fmt import clean_full_team_name
 from timebudget import timebudget
 
-from updater.data.dataframes.df import DF
+from src.updater.data.dataframes.df import DF
 
 
 class Standings(DF):

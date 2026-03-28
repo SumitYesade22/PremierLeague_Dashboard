@@ -1,4 +1,4 @@
-from updater.data.dataframes import Fantasy
+from src.updater.data.dataframes import Fantasy
 
 
 class FantasyData:

@@ -1,13 +1,26 @@
 import { MongoClient } from 'mongodb';
-import { MONGO_URL, MAIN_DB, PREDICTIONS_DB } from '$env/static/private'; 
+import { MONGO_URL, MAIN_DB, PREDICTIONS_DB } from '$env/static/private';
 
-const client = new MongoClient(MONGO_URL)
+if (!MONGO_URL) throw new Error("MONGO_URL missing");
+if (!MAIN_DB) throw new Error("MAIN_DB missing");
+if (!PREDICTIONS_DB) throw new Error("PREDICTIONS_DB missing");
 
-export function startMongo() {
-	return client.connect();
+const client = new MongoClient(MONGO_URL);
+
+let connected = false;
+
+export async function startMongo() {
+	if (!connected) {
+		await client.connect();
+		connected = true;
+	}
 }
 
-export const predictionsDB = client.db(PREDICTIONS_DB)
+// Lazy DB access (safe)
+export function getMainDB() {
+	return client.db(MAIN_DB);
+}
 
-const db = client.db(MAIN_DB);
-export default db;
+export function getPredictionsDB() {
+	return client.db(PREDICTIONS_DB);
+}

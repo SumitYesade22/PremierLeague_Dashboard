@@ -2,7 +2,7 @@ import math
 from typing import Any
 
 import pandas as pd
-from updater.data.dataframes import (
+from src.updater.data.dataframes import (
     Fixtures,
     Form,
     HomeAdvantages,
@@ -10,7 +10,7 @@ from updater.data.dataframes import (
     TeamRatings,
     Upcoming,
 )
-from updater.predictions.scoreline import Scoreline
+from src.updater.predictions.scoreline import Scoreline
 
 
 class TeamsData:

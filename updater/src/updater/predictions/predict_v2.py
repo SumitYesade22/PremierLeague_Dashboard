@@ -3,11 +3,11 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
-from updater.data.dataframes import Fixtures, Form, HomeAdvantages, TeamRatings
+from src.updater.data.dataframes import Fixtures, Form, HomeAdvantages, TeamRatings
 
-from updater.predictions.form import calc_form
-from updater.predictions.market import fetch_odds
-from updater.predictions.scoreline import Scoreline
+from src.updater.predictions.form import calc_form
+from src.updater.predictions.market import fetch_odds
+from src.updater.predictions.scoreline import Scoreline
 
 
 class Predictor:

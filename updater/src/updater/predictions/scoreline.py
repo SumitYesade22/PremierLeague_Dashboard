@@ -1,6 +1,6 @@
 from typing import Optional
 
-from updater.fmt import convert_team_name_or_initials
+from src.updater.fmt import convert_team_name_or_initials
 
 
 class Scoreline:

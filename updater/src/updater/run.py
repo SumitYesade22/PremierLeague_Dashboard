@@ -1,5 +1,5 @@
 import logging
-from updater.updater import Updater
+from src.updater.updater import Updater
 from timebudget import timebudget
 from enum import Enum
 

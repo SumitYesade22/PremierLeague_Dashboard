@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
-from updater.data.fantasy import FantasyData
-from updater.data.teams import TeamsData
+from src.updater.data.fantasy import FantasyData
+from src.updater.data.teams import TeamsData
 
 
 @dataclass
